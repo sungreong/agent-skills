@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sungreong의 에이전트 스킬을 찾아보고 Codex, Claude Code, Cursor, Gemini CLI에 설치하세요.">
+  <title>Agent Skills · Sungreong</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="identity" href="./"><span class="mark" aria-hidden="true">&gt;_</span> Sungreong</a>
+      <a class="repo-link" href="https://github.com/sungreong/agent-skills">GitHub 저장소 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="frame">
+    <header class="intro">
+      <h1>Agent Skills</h1>
+      <p>필요한 스킬을 고르고, 사용하는 에이전트에 맞는 설치 명령을 복사하세요.</p>
+    </header>
+    <p id="catalog-status" role="status">스킬 목록을 불러오는 중입니다.</p>
+    <div id="catalog" class="catalog" hidden>
+      <nav class="groups" aria-labelledby="groups-title">
+        <h2 id="groups-title">그룹</h2>
+        <div id="group-list"></div>
+      </nav>
+      <div class="workspace">
+        <section class="selection" aria-labelledby="group-title">
+          <div class="group-heading">
+            <div>
+              <h2 id="group-title"></h2>
+              <p id="group-description"></p>
+            </div>
+            <a id="group-source" class="source-link">GitHub 폴더 ↗</a>
+          </div>
+          <div id="skill-list" class="skill-list" role="group" aria-label="설치할 스킬"></div>
+        </section>
+        <section class="install" aria-labelledby="target-title">
+          <div class="install-inner">
+            <div class="install-heading">
+              <h2 id="target-title"></h2>
+              <a id="target-source" class="source-link">원본 보기 ↗</a>
+            </div>
+            <p id="target-description" class="target-description"></p>
+            <div class="install-options">
+              <label for="agent">에이전트</label>
+              <select id="agent">
+                <option value="codex">Codex</option>
+                <option value="claude-code">Claude Code</option>
+                <option value="cursor">Cursor</option>
+                <option value="gemini-cli">Gemini CLI</option>
+              </select>
+              <label class="scope"><input type="checkbox" id="global"> 모든 프로젝트에 설치</label>
+            </div>
+            <div class="command">
+              <code id="command"></code>
+              <button id="copy" type="button">명령 복사</button>
+            </div>
+            <p id="copy-status" class="install-note" role="status">설치할 프로젝트 폴더의 터미널에서 실행하세요.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

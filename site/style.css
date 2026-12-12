@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  color: #172520;
+  background: #f6f7f2;
+  --muted: #4f6058;
+  --line: #d7dfd7;
+  --surface: #fff;
+  --accent: #215741;
+  --tint: #e9f2e9;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button, select, input { font: inherit; }
+button, select, input[type="checkbox"] { cursor: pointer; }
+:focus-visible { outline: 2px solid #22775a; outline-offset: 4px; }
+h1, h2, p { margin: 0; }
+.frame { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+.topbar { border-bottom: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.identity, .repo-link, .source-link { font-weight: 650; font-size: .9rem; }
+.identity { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: inherit; }
+.mark { padding: .3rem .45rem; border-radius: .45rem; background: #183b30; color: white; font-family: monospace; }
+.intro { padding-block: clamp(2.25rem, 6vw, 4.25rem) 2.5rem; }
+.intro h1 { font-size: clamp(3rem, 10vw, 6rem); line-height: 1; letter-spacing: -.07em; font-weight: 760; }
+.intro p { margin-top: 1rem; color: var(--muted); max-width: 38rem; line-height: 1.7; }
+.catalog { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; padding-bottom: 4rem; align-items: start; }
+.groups { border-top: 1px solid var(--line); padding-top: 1rem; }
+.groups h2 { font-size: .85rem; margin: 0 .65rem .6rem; color: var(--muted); }
+#group-list { display: grid; gap: .2rem; }
+.groups button, .skill-list button {
+  padding: .65rem .8rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  color: inherit;
+  text-align: left;
+}
+.groups button:hover, .skill-list button:hover { background: #f3f6ef; }
+.groups button[aria-pressed="true"], .skill-list button[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: #bad3c2;
+  color: var(--accent);
+  font-weight: 650;
+}
+.workspace { display: grid; gap: 1rem; min-width: 0; }
+.selection, .install { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+.selection, .install-inner { padding: clamp(1rem, 3vw, 1.75rem); }
+.group-heading, .install-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+.group-heading > div { flex: 1 1 20rem; }
+.group-heading h2 { font-size: 1.5rem; }
+.group-heading p, .target-description, .install-note { color: var(--muted); line-height: 1.7; }
+.group-heading p { margin-top: .32rem; }
+.skill-list { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.2rem; }
+.skill-list button { border-color: var(--line); overflow-wrap: anywhere; }
+.install-heading h2 { font-size: clamp(1.2rem, 4vw, 1.5rem); overflow-wrap: anywhere; }
+.target-description { margin-top: .55rem; overflow-wrap: anywhere; }
+.install-options { display: flex; align-items: center; gap: .7rem 1rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.install-options > label:first-child { font-weight: 650; }
+.install-options select { padding: .55rem .65rem; border: 1px solid #9daf9f; border-radius: .5rem; color: inherit; background: white; }
+.scope { display: inline-flex; align-items: center; gap: .35rem; font-size: .92rem; }
+.scope input { accent-color: var(--accent); }
+.command {
+  margin-top: 1rem;
+  padding: .85rem;
+  border-radius: .7rem;
+  background: #172e26;
+  color: #eef8ee;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+.command code { flex: 1 1 22rem; min-width: 0; font-size: .87rem; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }
+.command button { border: 0; border-radius: .45rem; padding: .55rem .75rem; color: #15362a; background: #d3eed8; font-weight: 650; }
+.command button:hover { background: #ecfaee; }
+.command button:focus-visible { outline-color: #c7f1ce; }
+.install-note { margin-top: .65rem; min-height: 1.7em; font-size: .88rem; }
+
+@media (max-width: 44rem) {
+  .frame { width: calc(100% - 2rem); }
+  .catalog { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  #group-list { display: flex; flex-wrap: wrap; }
+}
